@@ -1,281 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f766e">
-  <title>YGTCS GCSE Geography Revision</title>
+  <meta name="theme-color" content="#123b35">
+  <title>YGTCS | GCSE Geography Revision Hub</title>
   <style>
     :root {
-      --ink: #15304a;
-      --muted: #60758a;
-      --paper: #f7faf9;
-      --teal: #0f766e;
-      --teal-dark: #115e59;
-      --gold: #f4b942;
-      --sky: #dff3f4;
-      --card: #ffffff;
-      --line: #dde8e6;
+      --ink:#172b2a; --muted:#5c706d; --green:#123b35; --green2:#1d6256;
+      --mint:#e8f3ee; --cream:#f7f7f2; --gold:#e9b949; --line:#dce5df;
+      --white:#fff; --shadow:0 12px 30px rgba(18,59,53,.08);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
-    .topbar {
-      background: var(--teal-dark);
-      color: white;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 8px 16px;
-    }
-    header {
-      background: linear-gradient(135deg, #eaf7f5 0%, #ffffff 62%, #fff7df 100%);
-      border-bottom: 1px solid var(--line);
-    }
-    nav {
-      max-width: 1120px;
-      margin: auto;
-      padding: 22px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
-    .brand-mark {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: grid; place-items: center;
-      background: var(--teal); color: white;
-      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.18);
-    }
-    nav a { color: var(--ink); text-decoration: none; font-weight: 700; margin-left: 18px; }
-    .hero {
-      max-width: 1120px;
-      margin: auto;
-      padding: 58px 24px 64px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 48px;
-    }
-    .eyebrow { color: var(--teal); font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; }
-    h1 { margin: 10px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 7vw, 5.8rem); line-height: 0.92; }
-    .hero p { max-width: 620px; color: var(--muted); font-size: 1.12rem; line-height: 1.7; }
-    .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-    .button {
-      display: inline-block;
-      padding: 13px 18px;
-      border-radius: 8px;
-      background: var(--teal);
-      color: white;
-      text-decoration: none;
-      font-weight: 800;
-      border: 2px solid var(--teal);
-    }
-    .button.secondary { background: transparent; color: var(--teal); }
-    .globe {
-      min-height: 300px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 35% 30%, rgba(255,255,255,.9) 0 4%, transparent 5%),
-        radial-gradient(ellipse at 60% 48%, #82c7a4 0 16%, transparent 17%),
-        radial-gradient(ellipse at 30% 70%, #66b4a4 0 13%, transparent 14%),
-        radial-gradient(circle at 50% 45%, #b9e4e7 0 52%, #79bccc 53% 70%, #e4f3ef 71% 100%);
-      box-shadow: 0 28px 55px rgba(40, 104, 111, 0.18);
-      transform: rotate(-8deg);
-    }
-    main { max-width: 1120px; margin: auto; padding: 44px 24px 72px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 20px; }
-    .section-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2.1rem; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(21, 48, 74, 0.06);
-    }
-    .card-number {
-      width: 38px; height: 38px; border-radius: 50%;
-      display: grid; place-items: center;
-      background: var(--sky); color: var(--teal-dark); font-weight: 900;
-    }
-    .card h3 { margin: 18px 0 8px; }
-    .card p { color: var(--muted); line-height: 1.6; }
-    .topic-list { list-style: none; margin: 16px 0 0; padding: 0; }
-    .topic-list li { padding: 7px 0; border-top: 1px solid var(--line); }
-    .topic-list button {
-      width: 100%; border: 0; background: transparent; color: var(--ink);
-      text-align: left; font: inherit; cursor: pointer; display: flex; justify-content: space-between;
-    }
-    .topic-list button::after { content: "+"; color: var(--teal); font-weight: 900; }
-    .topic-list button[aria-expanded="true"]::after { content: "−"; }
-    .answer { display: none; color: var(--muted); padding: 8px 0 4px 10px; border-left: 3px solid var(--gold); }
-    .answer.open { display: block; }
-    .quiz {
-      margin-top: 44px;
-      background: var(--ink);
-      color: white;
-      border-radius: 16px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 20px;
-    }
-    .quiz h2 { margin: 0 0 7px; }
-    .quiz p { margin: 0; color: #d4e2ea; }
-    .quiz button { border: 0; border-radius: 8px; background: var(--gold); color: #2b3540; padding: 14px 18px; font-weight: 900; cursor: pointer; }
-    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; color: var(--muted); }
-    @media (max-width: 780px) {
-      nav a { display: none; }
-      .hero { grid-template-columns: 1fr; padding-top: 40px; }
-      .globe { min-height: 220px; width: 220px; justify-self: center; }
-      .grid { grid-template-columns: 1fr; }
-      .quiz { grid-template-columns: 1fr; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+    a { color:var(--green2); }
+    .topbar { background:var(--green); color:#fff; padding:12px 5vw; display:flex; justify-content:space-between; gap:16px; align-items:center; font-size:.9rem; }
+    .brand { font-weight:800; letter-spacing:.04em; }
+    .topbar span:last-child { color:#d4e8df; }
+    header { background:linear-gradient(125deg,#123b35,#1d6256); color:white; padding:64px 5vw 58px; }
+    .hero { max-width:1120px; margin:auto; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:800; color:#c7e4d8; }
+    h1 { font-size:clamp(2.3rem,6vw,4.3rem); line-height:1.05; max-width:780px; margin:14px 0 18px; letter-spacing:-.04em; }
+    .hero p { max-width:680px; color:#e1eee8; font-size:1.12rem; margin:0 0 28px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 18px; border-radius:999px; text-decoration:none; font-weight:750; border:1px solid transparent; }
+    .btn-light { background:white; color:var(--green); }
+    .btn-outline { border-color:#a9cfc0; color:white; }
+    nav { position:sticky; top:0; z-index:5; background:rgba(255,255,255,.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+    .nav-inner { max-width:1120px; margin:auto; padding:0 5vw; display:flex; gap:22px; overflow-x:auto; white-space:nowrap; }
+    nav a { padding:14px 0; text-decoration:none; color:var(--ink); font-size:.92rem; font-weight:700; }
+    nav a:hover { color:var(--green2); }
+    main { max-width:1120px; margin:0 auto; padding:42px 5vw 70px; }
+    .intro { display:grid; grid-template-columns:1.4fr .8fr; gap:24px; align-items:stretch; margin-bottom:34px; }
+    .panel { background:white; border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:var(--shadow); }
+    h2 { font-size:1.8rem; line-height:1.2; margin:0 0 12px; letter-spacing:-.025em; }
+    h3 { margin:0 0 8px; font-size:1.15rem; }
+    p { margin-top:0; }
+    .muted { color:var(--muted); }
+    .stat { background:var(--mint); border-radius:16px; padding:18px; margin-top:14px; }
+    .stat strong { display:block; font-size:1.65rem; color:var(--green); }
+    .unit-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:22px 0 46px; }
+    .unit-card { background:white; border:1px solid var(--line); border-radius:20px; padding:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; min-height:245px; }
+    .unit-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+    .unit-number { width:44px; height:44px; border-radius:14px; background:var(--mint); display:grid; place-items:center; color:var(--green); font-weight:900; }
+    .weight { color:var(--muted); font-size:.84rem; font-weight:750; }
+    .unit-card p { color:var(--muted); }
+    .unit-card .btn { align-self:flex-start; margin-top:auto; background:var(--green); color:white; }
+    section { scroll-margin-top:76px; margin-top:44px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:18px; }
+    .section-head p { margin:0; color:var(--muted); }
+    .resource-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .resource { background:white; border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .resource a { font-weight:750; text-decoration:none; }
+    .resource a:hover { text-decoration:underline; }
+    .tag { display:inline-block; border-radius:999px; background:var(--mint); color:var(--green); padding:3px 10px; font-size:.75rem; font-weight:800; margin-bottom:9px; }
+    .checklist { background:white; border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .check-row { display:flex; align-items:flex-start; gap:12px; padding:11px 0; border-bottom:1px solid #edf1ee; }
+    .check-row:last-child { border:0; }
+    .check-row input { margin-top:6px; accent-color:var(--green2); width:18px; height:18px; }
+    .progress-wrap { background:#e8efeb; height:10px; border-radius:20px; overflow:hidden; margin:14px 0 8px; }
+    .progress-bar { height:100%; width:0; background:var(--green2); transition:width .2s; }
+    .skill-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .skill { background:var(--mint); padding:18px; border-radius:16px; }
+    .skill p { margin:0; color:var(--muted); font-size:.94rem; }
+    .callout { background:#fff8e7; border:1px solid #f0dfb3; border-radius:16px; padding:18px 20px; margin-top:18px; }
+    footer { background:var(--green); color:#e1eee8; padding:28px 5vw; text-align:center; font-size:.9rem; }
+    footer strong { color:white; }
+    @media (max-width:720px) {
+      header { padding:48px 6vw; }
+      main { padding:30px 6vw 54px; }
+      .intro,.unit-grid,.resource-grid { grid-template-columns:1fr; }
+      .skill-list { grid-template-columns:1fr; }
+      .section-head { display:block; }
+      .topbar { padding:10px 6vw; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">GCSE Geography · Revision guide</div>
+  <div class="topbar">
+    <span class="brand">YGTCS · GEOGRAPHY</span>
+    <span>GCSE Revision Hub</span>
+  </div>
+
   <header>
-    <nav aria-label="Main navigation">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">Y</span><span>YGTCS Geography</span></div>
-      <div><a href="#topics">Topics</a><a href="#quiz">Quick quiz</a></div>
-    </nav>
     <div class="hero">
-      <div>
-        <span class="eyebrow">Study smarter</span>
-        <h1>Explore the world. Revise with confidence.</h1>
-        <p>A clear, focused GCSE Geography revision companion covering physical geography, human geography and fieldwork skills.</p>
-        <div class="hero-actions">
-          <a class="button" href="#topics">Start revising</a>
-          <a class="button secondary" href="#quiz">Test yourself</a>
-        </div>
+      <div class="eyebrow">Tredegar Comprehensive School</div>
+      <h1>GCSE Geography<br>Revision Hub</h1>
+      <p>Your central place to revise, practise geographical skills and prepare for your WJEC GCSE Geography assessments.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#units">Explore the four units</a>
+        <a class="btn btn-outline" href="#checklist">My revision checklist</a>
       </div>
-      <div class="globe" role="img" aria-label="Stylised globe"></div>
     </div>
   </header>
 
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#units">The four units</a>
+      <a href="#resources">WJEC resources</a>
+      <a href="#skills">Geographical skills</a>
+      <a href="#checklist">Revision checklist</a>
+    </div>
+  </nav>
+
   <main>
-    <section id="topics">
-      <div class="section-heading">
-        <h2>Revision topics</h2>
-        <span>Tap each question to reveal the answer</span>
+    <div class="intro">
+      <div class="panel">
+        <h2>Make your revision count</h2>
+        <p class="muted">Use this hub to organise your revision, revisit key geographical ideas and build confidence with the skills needed for GCSE Geography. Work through the units, use the linked resources and keep track of what you have revised.</p>
+        <p class="muted">Remember: effective revision means more than reading notes. Practise explaining processes, interpreting information, using evidence and applying your knowledge to unfamiliar examples.</p>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-number">01</div>
-          <h3>Living with the physical environment</h3>
-          <p>Natural landscapes and physical processes.</p>
-          <ul class="topic-list">
-            <li>
-              <button aria-expanded="false">What causes tectonic hazards?</button>
-              <div class="answer">Movement of tectonic plates at plate boundaries can produce earthquakes and volcanic eruptions.</div>
-            </li>
-            <li>
-              <button aria-expanded="false">How does hydraulic action erode rivers?</button>
-              <div class="answer">Fast-moving water forces air into cracks, increasing pressure and breaking rock from the bed and banks.</div>
-            </li>
-            <li>
-              <button aria-expanded="false">What is a food chain?</button>
-              <div class="answer">A sequence showing the transfer of energy and nutrients from one organism to another.</div>
-            </li>
-          </ul>
-        </article>
+      <div class="panel">
+        <h3>Your course at a glance</h3>
+        <div class="stat"><strong>4 units</strong><span class="muted">A combination of examinations and non-examination assessment.</span></div>
+        <div class="stat"><strong>Skills + knowledge</strong><span class="muted">Develop geographical understanding alongside practical skills.</span></div>
+      </div>
+    </div>
 
-        <article class="card">
-          <div class="card-number">02</div>
-          <h3>Challenges in the human environment</h3>
-          <p>Population, urban change and economic development.</p>
-          <ul class="topic-list">
-            <li>
-              <button aria-expanded="false">What is urbanisation?</button>
-              <div class="answer">The increasing proportion of a population living in towns and cities.</div>
-            </li>
-            <li>
-              <button aria-expanded="false">Why is Lagos a megacity?</button>
-              <div class="answer">Lagos has more than ten million residents and is Nigeria’s major economic and cultural centre.</div>
-            </li>
-            <li>
-              <button aria-expanded="false">What is sustainable development?</button>
-              <div class="answer">Development that meets present needs without compromising the ability of future generations to meet theirs.</div>
-            </li>
-          </ul>
+    <section id="units">
+      <div class="section-head">
+        <div><h2>Your four GCSE units</h2><p>Choose a unit to explore its revision focus.</p></div>
+      </div>
+      <div class="unit-grid">
+        <article class="unit-card">
+          <div class="unit-top"><div class="unit-number">01</div><span class="weight">30% · Examination</span></div>
+          <h3>Our Physical and Human World</h3>
+          <p>Revise the physical and human geographical themes, processes, patterns and issues covered in Unit 1.</p>
+          <a class="btn" href="#unit1">Explore Unit 1</a>
         </article>
-
-        <article class="card">
-          <div class="card-number">03</div>
-          <h3>Geographical skills</h3>
-          <p>Maps, data, fieldwork and exam techniques.</p>
-          <ul class="topic-list">
-            <li>
-              <button aria-expanded="false">What does a choropleth map show?</button>
-              <div class="answer">It uses different colours or shading to display data across geographic areas.</div>
-            </li>
-            <li>
-              <button aria-expanded="false">How is a mean calculated?</button>
-              <div class="answer">Add all values together, then divide by the number of values.</div>
-            </li>
-            <li>
-              <button aria-expanded="false">What makes fieldwork reliable?</button>
-              <div class="answer">Clear sampling, repeat measurements, consistent methods and an awareness of limitations.</div>
-            </li>
-          </ul>
+        <article class="unit-card">
+          <div class="unit-top"><div class="unit-number">02</div><span class="weight">25% · NEA</span></div>
+          <h3>Developing Fieldwork Skills</h3>
+          <p>Prepare for geographical enquiry by developing fieldwork, data collection, presentation, analysis and evaluation skills.</p>
+          <a class="btn" href="#unit2">Explore Unit 2</a>
+        </article>
+        <article class="unit-card">
+          <div class="unit-top"><div class="unit-number">03</div><span class="weight">30% · Examination</span></div>
+          <h3>Our Dynamic and Diverse World</h3>
+          <p>Build your understanding of dynamic physical and human environments, geographical change and diversity.</p>
+          <a class="btn" href="#unit3">Explore Unit 3</a>
+        </article>
+        <article class="unit-card">
+          <div class="unit-top"><div class="unit-number">04</div><span class="weight">15% · NEA</span></div>
+          <h3>Sustainable Solutions</h3>
+          <p>Develop the skills to investigate geographical issues, consider evidence and evaluate possible sustainable solutions.</p>
+          <a class="btn" href="#unit4">Explore Unit 4</a>
         </article>
       </div>
     </section>
 
-    <section class="quiz" id="quiz">
-      <div>
-        <h2>One-minute challenge</h2>
-        <p id="quiz-question">What is the name of the point inside the Earth where an earthquake begins?</p>
+    <section id="resources">
+      <div class="section-head">
+        <div><h2>WJEC revision resources</h2><p>Use the official WJEC resource collection alongside your class materials.</p></div>
       </div>
-      <button id="quiz-button" type="button">Reveal answer</button>
+      <div class="resource-grid">
+        <div class="resource"><span class="tag">Official resources</span><h3>WJEC Geography resources</h3><p class="muted">Find teaching and learning resources for the Geography specification.</p><a href="https://filter.resources.wjec.co.uk/en/s/Geography" target="_blank" rel="noopener">Open WJEC Geography resources ↗</a></div>
+        <div class="resource"><span class="tag">Course guidance</span><h3>WJEC GCSE Geography</h3><p class="muted">Check the specification and official qualification information so you know what you need to learn.</p><a href="https://www.wjec.co.uk/qualifications/geography-gcse/" target="_blank" rel="noopener">Open WJEC qualification page ↗</a></div>
+      </div>
+    </section>
+
+    <section id="unit1">
+      <div class="section-head"><div><h2>Unit 1 · Our Physical and Human World</h2><p>Examination unit · 30%</p></div></div>
+      <div class="resource-grid">
+        <div class="resource"><span class="tag">Knowledge</span><h3>Revise key content</h3><p class="muted">Use your class notes and the specification to make sure you can describe, explain and apply the key geographical concepts and processes.</p></div>
+        <div class="resource"><span class="tag">Exam practice</span><h3>Apply your understanding</h3><p class="muted">Practise interpreting resources, using accurate geographical terminology and supporting answers with appropriate examples and evidence.</p></div>
+      </div>
+    </section>
+
+    <section id="unit2">
+      <div class="section-head"><div><h2>Unit 2 · Developing Fieldwork Skills</h2><p>Non-examination assessment · 25%</p></div></div>
+      <div class="resource-grid">
+        <div class="resource"><span class="tag">Fieldwork</span><h3>Geographical enquiry</h3><p class="muted">Understand how to develop an enquiry question, select suitable methods and collect reliable primary and secondary data.</p></div>
+        <div class="resource"><span class="tag">Data skills</span><h3>Present, analyse and evaluate</h3><p class="muted">Practise choosing appropriate graphs and maps, identifying patterns, explaining results and evaluating the strengths and limitations of your methods.</p></div>
+      </div>
+    </section>
+
+    <section id="unit3">
+      <div class="section-head"><div><h2>Unit 3 · Our Dynamic and Diverse World</h2><p>Examination unit · 30%</p></div></div>
+      <div class="resource-grid">
+        <div class="resource"><span class="tag">Knowledge</span><h3>Understand geographical change</h3><p class="muted">Revise the themes, processes, places and examples taught in class. Be able to explain why patterns vary between places and over time.</p></div>
+        <div class="resource"><span class="tag">Exam practice</span><h3>Use evidence and examples</h3><p class="muted">Develop clear explanations, compare places and support your arguments with relevant geographical evidence.</p></div>
+      </div>
+    </section>
+
+    <section id="unit4">
+      <div class="section-head"><div><h2>Unit 4 · Sustainable Solutions</h2><p>Non-examination assessment · 15%</p></div></div>
+      <div class="resource-grid">
+        <div class="resource"><span class="tag">Investigation</span><h3>Explore a geographical issue</h3><p class="muted">Identify the issue, use appropriate information and consider the different viewpoints and factors involved.</p></div>
+        <div class="resource"><span class="tag">Decision making</span><h3>Evaluate possible solutions</h3><p class="muted">Use evidence to assess options, consider sustainability and justify a balanced conclusion.</p></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head"><div><h2>Geographical skills toolkit</h2><p>These skills are important across your GCSE Geography course.</p></div></div>
+      <div class="skill-list">
+        <div class="skill"><h3>Maps and graphs</h3><p>Read maps, interpret symbols and scales, construct graphs and identify spatial patterns.</p></div>
+        <div class="skill"><h3>Numeracy</h3><p>Calculate totals, averages, ranges, percentages, ratios and rates. Show your working clearly.</p></div>
+        <div class="skill"><h3>Data analysis</h3><p>Describe trends, identify anomalies, recognise relationships and support conclusions with evidence.</p></div>
+        <div class="skill"><h3>Explanation</h3><p>Explain how and why geographical processes happen, using accurate subject vocabulary.</p></div>
+        <div class="skill"><h3>Case-study evidence</h3><p>Use specific place details, facts and examples to support your geographical understanding.</p></div>
+        <div class="skill"><h3>Evaluation</h3><p>Consider different viewpoints, weigh up evidence and reach a justified conclusion.</p></div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="section-head"><div><h2>My revision checklist</h2><p>Tick off each task as you complete it. Your progress is saved on this device.</p></div></div>
+      <div class="checklist">
+        <div id="progressText" class="muted">0 of 12 tasks completed</div>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div id="checks">
+          <label class="check-row"><input type="checkbox"><span>Unit 1: I have reviewed the key content and class notes.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 1: I have practised exam-style questions.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 1: I can use geographical examples and evidence.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 2: I understand the stages of a geographical enquiry.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 2: I can describe fieldwork methods and data collection.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 2: I can present, analyse and evaluate fieldwork data.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 3: I have reviewed the key content and class notes.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 3: I have practised exam-style questions.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 3: I can use geographical examples and evidence.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 4: I understand the geographical issue being investigated.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 4: I can use evidence to compare possible solutions.</span></label>
+          <label class="check-row"><input type="checkbox"><span>Unit 4: I can reach and justify a balanced conclusion.</span></label>
+        </div>
+      </div>
+      <div class="callout"><strong>Remember:</strong> This hub is a starting point. Your teacher's guidance, lesson resources and the current WJEC specification should always be your main reference for exactly what you need to know.</div>
     </section>
   </main>
 
-  <footer>YGTCS GCSE Geography Revision · Built for study</footer>
+  <footer>
+    <strong>YGTCS · GCSE Geography Revision Hub</strong><br>
+    Tredegar Comprehensive School · Learn, explore and understand the world.
+  </footer>
 
   <script>
-    document.querySelectorAll('.topic-list button').forEach((button) => {
-      button.addEventListener('click', () => {
-        const answer = button.nextElementSibling;
-        const open = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!open));
-        answer.classList.toggle('open', !open);
-      });
-    });
-
-    const quizQuestions = [
-      ['What is the name of the point inside the Earth where an earthquake begins?', 'The focus.'],
-      ['What is the process of warm air rising and cooler air sinking called?', 'Convection.'],
-      ['What does GNI stand for?', 'Gross National Income.'],
-      ['What is an example of a primary industry?', 'Farming, fishing or mining.'],
-      ['Which map scale is larger: 1:10,000 or 1:100,000?', '1:10,000 shows a smaller area and is the larger scale.']
-    ];
-    let quizIndex = 0;
-    let revealed = false;
-    const quizQuestion = document.getElementById('quiz-question');
-    const quizButton = document.getElementById('quiz-button');
-
-    quizButton.addEventListener('click', () => {
-      if (!revealed) {
-        quizQuestion.textContent = quizQuestions[quizIndex][1];
-        quizButton.textContent = 'Next question';
-        revealed = true;
-      } else {
-        quizIndex = (quizIndex + 1) % quizQuestions.length;
-        quizQuestion.textContent = quizQuestions[quizIndex][0];
-        quizButton.textContent = 'Reveal answer';
-        revealed = false;
+    (function () {
+      const boxes = Array.from(document.querySelectorAll('#checks input[type="checkbox"]'));
+      const key = 'ygtcs-geography-revision-checklist-v1';
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        boxes.forEach((box, i) => box.checked = Boolean(saved[i]));
+      } catch (e) {}
+      function update() {
+        const done = boxes.filter(box => box.checked).length;
+        document.getElementById('progressText').textContent = `${done} of ${boxes.length} tasks completed`;
+        document.getElementById('progressBar').style.width = `${(done / boxes.length) * 100}%`;
+        try { localStorage.setItem(key, JSON.stringify(boxes.map(box => box.checked))); } catch (e) {}
       }
-    });
+      boxes.forEach(box => box.addEventListener('change', update));
+      update();
+    })();
   </script>
 </body>
 </html>
